@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110158-2EFD-HannaA192205AbsoluteCoefficientRootLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p(x)=1-x-x^2+x^3\\in\\mathbb{Z}[x]$. For every integer $n\\ge 0$, define\n$$a(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|,$$\nwhere $[x^j]$ denotes the coefficient of $x^j$. Prove Hanna's conjecture in OEIS A192205 that\n$$\\lim_{n\\to\\infty}a(n)^{1/n}=\\frac{16\\sqrt{3}}{9}.$$",
+          "title": "Hanna’s OEIS A192205 conjecture on the absolute coefficient root limit",
+          "value": "The limit identifies the exponential growth rate of the complete sum of absolute coefficients of powers of this signed polynomial."
+        },
+        "zh": {
+          "statement": "设 $p(x)=1-x-x^2+x^3\\in\\mathbb{Z}[x]$。对每个整数 $n\\ge 0$，定义\n$$a(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|,$$\n其中 $[x^j]$ 表示 $x^j$ 的系数。证明 Hanna 在 OEIS A192205 中提出的猜想\n$$\\lim_{n\\to\\infty}a(n)^{1/n}=\\frac{16\\sqrt{3}}{9}.$$",
+          "title": "Hanna 的 OEIS A192205 多项式系数绝对值和的根极限猜想",
+          "value": "该极限确定了这个含有正负系数的多项式的幂的全部系数绝对值和的指数增长率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A192205, revision #16 (1 August 2013, 18:16:08), %C (the conjectured limit). %N defines the sequence, %O gives offset 0, %o sums degrees 0 through 3n, and %A records Paul D. Hanna, 25 June 2011.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited in the OEIS author line dated 25 June 2011. Revision #16 dated 1 August 2013 explicitly states the conjecture. The TrureTuring contributors establish the complete limit in the cited fixed Lean theorem, using the same integer polynomial, inclusive coefficient range, and real powers.",
+        "revision": "56b53d9a1a7ba8e6593cc724850b84c440d0e42d",
+        "sha256": "d49c8f4b9d07b7be379c9b4f7372f8436b763fe19fc02bc4e1fe6a9d122cc2a8"
+      },
+      "state": "preparing",
+      "target_digest": "1aa8725d2dd88b0acbe8daa69234a4b022c1467240c9bf327f7bc77a33f1ff9a"
+    }
+  }
 }
