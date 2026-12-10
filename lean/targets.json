@@ -24,6 +24,30 @@
           "value": "该极限确定了这个含有正负系数的多项式的幂的全部系数绝对值和的指数增长率。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero gives a(0)=1. The totalized value at zero in the Lean limit function leaves the same atTop limit as the usual real nth roots on positive indices.",
+        "correspondence": {
+          "conclusion": "The full sequence of real nth roots converges to 16 times the real square root of three divided by nine.",
+          "correspondence": "Polynomial coefficients and natAbs give the exact original summands, Finset.range (3*n+1) gives the inclusive bounds, and Tendsto atTop expresses convergence along all natural indices.",
+          "definitions": "The integer polynomial is 1−X−X²+X³. Its nth power contributes all integer coefficient absolute values from degree zero to degree 3n to the natural-valued sequence a.",
+          "hypotheses": "The index n is natural and may be zero in the definition. The usual nth root is read on the positive tail. The conjecture requires no independent hypotheses.",
+          "reviewer": "site-review-ylmsmmwNyCvI8O9ABNa_35f-KMKRRYqLLEkqh7LFvdQ",
+          "scope": "The source gives one explicit root-limit conjecture. It cites a binomial squared-coefficient observation as context and cross-references the separate A192210 entry.",
+          "source_statement": "OEIS A192205 revision #16, %C, conjectures the exact limit of the nth root of the sequence defined in %N, with the bounds from %o and the indexing from %O."
+        },
+        "dependencies": "The target uses only the fixed polynomial and the operations from Mathlib. The cited TrureTuring theorem supplies the full proposition after unfolding the two corresponding definitions.",
+        "domains": "The coefficients lie in ℤ, indices and the coefficient sum lie in ℕ, and the power and limit in the target lie in ℝ.",
+        "evidence": {
+          "audit_sha256": "70bb0f49cd23abb10b7d67ed858f2209924dc233ec44a1a208fcb2b9a0be12d7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c78212da0cd79df778f4088dc3145a7655cac710b1da04af2d7b6e8d4c9d5c5"
+        },
+        "nonvacuity": "The data define the sum for every natural n and the natural indices are unbounded. No additional assumption is required to make the claim meaningful.",
+        "preparer": "site-publication-56b53d9a1a7ba8e6593cc724850b84c440d0e42d",
+        "reviewer": "site-review-ylmsmmwNyCvI8O9ABNa_35f-KMKRRYqLLEkqh7LFvdQ",
+        "source_sha256": "d49c8f4b9d07b7be379c9b4f7372f8436b763fe19fc02bc4e1fe6a9d122cc2a8",
+        "target_digest": "1aa8725d2dd88b0acbe8daa69234a4b022c1467240c9bf327f7bc77a33f1ff9a"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "56b53d9a1a7ba8e6593cc724850b84c440d0e42d",
         "sha256": "d49c8f4b9d07b7be379c9b4f7372f8436b763fe19fc02bc4e1fe6a9d122cc2a8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1aa8725d2dd88b0acbe8daa69234a4b022c1467240c9bf327f7bc77a33f1ff9a"
     }
   }
