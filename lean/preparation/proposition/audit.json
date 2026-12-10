@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constant and leading coefficients are both one, and Lean keeps the same fixed polynomial at index zero.",
+      "clause": "integer-polynomial",
+      "conclusion": "The definition of p in the frozen Lean file has the same degree, terms, signs and integer coefficient ring.",
+      "definitions": "The four terms of the fixed polynomial have coefficients 1, −1, −1 and 1 in degrees 0, 1, 2 and 3 respectively.",
+      "dependencies": "The integer polynomial is the data used by the coefficient access in the next clause, directly matching OEIS %N and %o.",
+      "hypotheses": "Both readings choose integer coefficients before any power, coefficient access, or absolute value is taken.",
+      "nonvacuity": "The displayed expression directly constructs an integer polynomial, so no existence or nonzero premise is suspended.",
+      "quantifiers": "The polynomial is fixed once for every index n, with no quantification over a family of polynomials.",
+      "scope_and_credit": "OEIS A192205 %N and %o supply this fixed polynomial under Hanna’s entry. The inconsistent %e heading uses p(−x), which preserves the absolute sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finset.range (3*n+1) includes the last degree 3n and the degree zero, even when both refer to the same degree for n=0.",
+      "clause": "coefficient-sum",
+      "conclusion": "The finite natural-valued sum is the source sequence of absolute coefficient sums, including zero terms when a coefficient vanishes.",
+      "definitions": "The jth coefficient of the polynomial power is accessed by .coeff j and its integer natAbs is taken before summing.",
+      "dependencies": "The definition uses the previous integer polynomial, ordinary natural powers, coefficient extraction and finite sums. The binomial observation supplies no hypothesis.",
+      "hypotheses": "The source requires only a nonnegative integer index. Lean expresses this domain by the type ℕ with no sign restriction on coefficients.",
+      "nonvacuity": "Every natural n gives a finite range and a uniquely determined coefficient sum. The range contains j=0 for every n.",
+      "quantifiers": "Every nonnegative integer n is represented once by n : ℕ. For each n, j ranges over all degrees from zero through 3n inclusive.",
+      "scope_and_credit": "OEIS A192205 %N defines the sum, %o shows its inclusive bounds, and %O gives offset zero. This clause concerns the complete coefficient list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean uses total real division at zero. The root formula on n≥1 determines the same atTop limit regardless of the value assigned at n=0.",
+      "clause": "domains-and-boundary",
+      "conclusion": "At zero the polynomial power is one, so a(0)=1. For positive n, the cast in the Lean target gives exactly the real nth root in the prose.",
+      "definitions": "Each integer coefficient contributes its absolute magnitude as a natural number. Casting the completed sum to ℝ gives the base of real exponentiation.",
+      "dependencies": "The boundary reading uses polynomial power zero, the inclusive finite sum, the natural-to-real cast, and ordinary real root notation.",
+      "hypotheses": "The two endpoints and the real interpretation specify the definitions. There is no added assumption about signs, divisibility, subsequences or squared coefficients.",
+      "nonvacuity": "Natural indices are unbounded and the positive tail is cofinal. Reporting a(0)=1 has no effect on the nontrivial limiting claim.",
+      "quantifiers": "The sequence is defined at all natural indices. Its limit concerns all sufficiently large indices, with the standard real root read for n at least one.",
+      "scope_and_credit": "The boundary value agrees with OEIS %S, %e and %O. The real cast unpacks the root in %C without imposing any separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ordinary nth roots are interpreted on n≥1. A single initial value is immaterial for Tendsto along atTop.",
+      "clause": "full-root-limit",
+      "conclusion": "The right-hand limit is exactly 16 times the real square root of three divided by nine, as asserted by OEIS %C.",
+      "definitions": "The expression applies real exponentiation to a(n) after coercion to ℝ, with real exponent 1 divided by the real cast of n.",
+      "dependencies": "The target depends on the coefficient-sum definition and the standard real and filter operations. The fixed upstream result uses the same p and a after unfolding.",
+      "hypotheses": "The proposition is unconditional once p and a are defined. It has no independent antecedent or requirement to prove the binomial identity.",
+      "nonvacuity": "A convergent sequence must converge to this actual specified real value. An unbounded natural index set and finite sample agreement cannot alone yield it.",
+      "quantifiers": "Tendsto atTop over ℕ asserts convergence along all natural indices, with no subsequence, parity filter, or upper or lower limiting bound alone.",
+      "scope_and_credit": "Hanna is credited for the original conjecture in A192205. The exact full limit is proved in the separately credited TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c78212da0cd79df778f4088dc3145a7655cac710b1da04af2d7b6e8d4c9d5c5",
+  "repository": "lean4human/L4H-20261210-110158-2EFD-HannaA192205AbsoluteCoefficientRootLimit",
+  "reviewer_operation": "site-review-ylmsmmwNyCvI8O9ABNa_35f-KMKRRYqLLEkqh7LFvdQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The retained primary OEIS entry has one explicit conjecture in %C. Its complete definition comes from %N, its indexing from %O and its exact finite coefficient range from %o. The frozen README and Lean target cover these parts and the all-natural real root limit exactly. Both decoded publication locales preserve those obligations. The coefficient-square binomial observation and the A192210 cross-reference belong outside this proposition.",
+  "source_digest": "d49c8f4b9d07b7be379c9b4f7372f8436b763fe19fc02bc4e1fe6a9d122cc2a8",
+  "target_id": "proposition"
+}

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p(x)=1-x-x^2+x^3\\in\\mathbb{Z}[x]$.",
+      "id": "integer-polynomial",
+      "lean_fragment": "noncomputable def HannaA192205.p : ℤ[X] := 1 - X - X^2 + X^3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 0$, define\n$$a(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|,$$\nwhere $[x^j]$ denotes the coefficient of $x^j$.",
+      "id": "coefficient-sum",
+      "lean_fragment": "noncomputable def HannaA192205.a (n : ℕ) : ℕ :=\n  ∑ j ∈ Finset.range (3 * n + 1), ((HannaA192205.p ^ n).coeff j).natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients are integers and the absolute value is taken separately on every coefficient. The sum includes both endpoints $0$ and $3n$, giving $a(0)=1$. The limit runs along all natural indices tending to infinity, with the power interpreted over $\\mathbb{R}$ for $n\\ge 1$.",
+      "id": "domains-and-boundary",
+      "lean_fragment": "noncomputable def HannaA192205.a (n : ℕ) : ℕ :=\n  ∑ j ∈ Finset.range (3 * n + 1), ((HannaA192205.p ^ n).coeff j).natAbs\n\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => (HannaA192205.a n : ℝ) ^ (1 / (n : ℝ)))\n    atTop (𝓝 (16 * Real.sqrt 3 / 9))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Hanna's conjecture in OEIS A192205 that\n$$\\lim_{n\\to\\infty}a(n)^{1/n}=\\frac{16\\sqrt{3}}{9}.$$",
+      "id": "full-root-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => (HannaA192205.a n : ℝ) ^ (1 / (n : ℝ)))\n    atTop (𝓝 (16 * Real.sqrt 3 / 9))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-56b53d9a1a7ba8e6593cc724850b84c440d0e42d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition encodes the complete coefficient sum and the exact real root limit along all natural indices. The fixed TrureTuring declaration supplies a proof of that proposition.",
+      "credit": "Paul D. Hanna is credited in OEIS A192205. The author line is dated 25 June 2011, and the retained revision of 1 August 2013 explicitly gives the conjecture. The later formal proof is credited to TrureTuring.",
+      "motivation": "The conjecture identifies the exponential growth rate of the sum of absolute values of the coefficients of powers of a fixed signed integer polynomial.",
+      "statement": "Let $p(x)=1-x-x^2+x^3\\in\\mathbb{Z}[x]$. For every integer $n\\ge 0$, define\n$$a(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|,$$\nwhere $[x^j]$ denotes the coefficient of $x^j$. Prove Hanna's conjecture in OEIS A192205 that\n$$\\lim_{n\\to\\infty}a(n)^{1/n}=\\frac{16\\sqrt{3}}{9}.$$",
+      "title": "Hanna’s OEIS A192205 conjecture on the absolute coefficient root limit"
+    },
+    "zh": {
+      "contribution": "冻结命题固定完整的系数和与遍历全部自然数下标的精确实数根极限。TrureTuring 的固定声明给出该命题的证明。",
+      "credit": "OEIS A192205 的作者栏署名 Paul D. Hanna，日期为 2011 年 6 月 25 日。2013 年 8 月 1 日留存的第 16 版明确给出该猜想，后续形式化证明归功于 TrureTuring。",
+      "motivation": "猜想确定一个固定的含正负系数的整数多项式的幂中，全部系数绝对值之和的指数增长率。",
+      "statement": "设 $p(x)=1-x-x^2+x^3\\in\\mathbb{Z}[x]$。对每个整数 $n\\ge 0$，定义\n$$a(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|,$$\n其中 $[x^j]$ 表示 $x^j$ 的系数。证明 Hanna 在 OEIS A192205 中提出的猜想\n$$\\lim_{n\\to\\infty}a(n)^{1/n}=\\frac{16\\sqrt{3}}{9}.$$",
+      "title": "Hanna 的 OEIS A192205 多项式系数绝对值和的根极限猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110158-2EFD-HannaA192205AbsoluteCoefficientRootLimit",
+  "review_scope": {
+    "boundary_cases": "Index zero gives a(0)=1. The totalized value at zero in the Lean limit function leaves the same atTop limit as the usual real nth roots on positive indices.",
+    "correspondence": {
+      "conclusion": "The full sequence of real nth roots converges to 16 times the real square root of three divided by nine.",
+      "correspondence": "Polynomial coefficients and natAbs give the exact original summands, Finset.range (3*n+1) gives the inclusive bounds, and Tendsto atTop expresses convergence along all natural indices.",
+      "definitions": "The integer polynomial is 1−X−X²+X³. Its nth power contributes all integer coefficient absolute values from degree zero to degree 3n to the natural-valued sequence a.",
+      "hypotheses": "The index n is natural and may be zero in the definition. The usual nth root is read on the positive tail. The conjecture requires no independent hypotheses.",
+      "reviewer": "site-review-ylmsmmwNyCvI8O9ABNa_35f-KMKRRYqLLEkqh7LFvdQ",
+      "scope": "The source gives one explicit root-limit conjecture. It cites a binomial squared-coefficient observation as context and cross-references the separate A192210 entry.",
+      "source_statement": "OEIS A192205 revision #16, %C, conjectures the exact limit of the nth root of the sequence defined in %N, with the bounds from %o and the indexing from %O."
+    },
+    "dependencies": "The target uses only the fixed polynomial and the operations from Mathlib. The cited TrureTuring theorem supplies the full proposition after unfolding the two corresponding definitions.",
+    "domains": "The coefficients lie in ℤ, indices and the coefficient sum lie in ℕ, and the power and limit in the target lie in ℝ.",
+    "nonvacuity": "The data define the sum for every natural n and the natural indices are unbounded. No additional assumption is required to make the claim meaningful.",
+    "preparer": "site-publication-56b53d9a1a7ba8e6593cc724850b84c440d0e42d",
+    "reviewer": "site-review-ylmsmmwNyCvI8O9ABNa_35f-KMKRRYqLLEkqh7LFvdQ",
+    "source_sha256": "d49c8f4b9d07b7be379c9b4f7372f8436b763fe19fc02bc4e1fe6a9d122cc2a8",
+    "target_digest": "1aa8725d2dd88b0acbe8daa69234a4b022c1467240c9bf327f7bc77a33f1ff9a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A192205, revision #16 (1 August 2013, 18:16:08), %C (the conjectured limit). %N defines the sequence, %O gives offset 0, %o sums degrees 0 through 3n, and %A records Paul D. Hanna, 25 June 2011.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited in the OEIS author line dated 25 June 2011. Revision #16 dated 1 August 2013 explicitly states the conjecture. The TrureTuring contributors establish the complete limit in the cited fixed Lean theorem, using the same integer polynomial, inclusive coefficient range, and real powers.",
+    "revision": "56b53d9a1a7ba8e6593cc724850b84c440d0e42d",
+    "sha256": "d49c8f4b9d07b7be379c9b4f7372f8436b763fe19fc02bc4e1fe6a9d122cc2a8"
+  },
+  "source_digest": "d49c8f4b9d07b7be379c9b4f7372f8436b763fe19fc02bc4e1fe6a9d122cc2a8",
+  "sources": {
+    "README.md": {
+      "sha256": "d49c8f4b9d07b7be379c9b4f7372f8436b763fe19fc02bc4e1fe6a9d122cc2a8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial Filter\nopen scoped BigOperators Topology\n\nnoncomputable def HannaA192205.p : ℤ[X] := 1 - X - X^2 + X^3\n\nnoncomputable def HannaA192205.a (n : ℕ) : ℕ :=\n  ∑ j ∈ Finset.range (3 * n + 1), ((HannaA192205.p ^ n).coeff j).natAbs\n\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => (HannaA192205.a n : ℝ) ^ (1 / (n : ℝ)))\n    atTop (𝓝 (16 * Real.sqrt 3 / 9))\n",
+    "state": "preparing",
+    "target_digest": "1aa8725d2dd88b0acbe8daa69234a4b022c1467240c9bf327f7bc77a33f1ff9a"
+  },
+  "target_id": "proposition"
+}
